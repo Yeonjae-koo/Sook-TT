@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <link href="../static/css/login.css" rel="stylesheet"/>
+    <title>랜딩 페이지</title>
+</head>
+<body>
+<div class="login-wrapper">
+    <h1>New Account</h1>
+    <form action="/signup" th:action="@{/signup}" th:object="${userDto}" method="post" novalidate>
+
+        <label>
+            <input type="text" placeholder="Email" th:field="*{user_email}" required>
+        </label>
+        <label>
+            <input type="password" placeholder="Password" th:field="*{user_pwd}" required>
+        </label>
+        <label>
+            <input type="number" th:field="*{age}" placeholder="Age" required>
+        </label>
+        <fieldset>
+            <legend>성별</legend>
+            <label>
+                남성 <input type="radio" th:field="*{gender}" value="male" />
+            </label>
+            <label>
+                여성 <input type="radio" th:field="*{gender}" value="female" />
+            </label>
+        </fieldset>
+
+        <button type="submit">Sign Up</button>
+    </form>
+</div>
+</body>
+</html>
